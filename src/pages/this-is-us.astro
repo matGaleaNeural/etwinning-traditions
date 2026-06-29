@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import FlagSticker from '../components/FlagSticker.astro';
+---
+<Base title="This is Us!" description="Meet the five schools from Malta and Greece in our E-Twinning project.">
+
+  <div class="page-hero" style="background:linear-gradient(160deg,#FFF0F6 0%,#F0FBF1 60%,#FFFDF8 100%)">
+    <div class="breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span>This is Us!</span>
+    </div>
+    <span class="page-hero-icon">🏫</span>
+    <h1>This is <span style="color:var(--mint)">Us!</span></h1>
+    <p>Meet the amazing schools and children behind this project!</p>
+  </div>
+
+  <div class="section">
+    <p style="font-size:1.1rem;color:#666;text-align:center;max-width:640px;margin:0 auto 60px;font-weight:600">
+      Five schools, two countries, one big family. We are kindergarten and primary school children
+      from Malta and Greece, and we are SO excited to share our traditions with each other! 🌍
+    </p>
+
+    <!-- Malta Schools -->
+    <div style="margin-bottom:16px;display:flex;align-items:center;gap:16px">
+      <FlagSticker country="malta" size={64} />
+      <h2 style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--pink)">Schools from Malta</h2>
+    </div>
+
+    <div class="post-section school-siggiewi reveal">
+      <span class="school-tag siggiewi">
+        <span class="dot"></span>
+        Patri Ġuże' Delia — Siġġiewi Primary School — K2.6 (Ms Charmaine Galea)
+      </span>
+      <div class="post-heading">Hello from Siġġiewi! 👋</div>
+      <p class="post-text">
+        <em>"Hello dear friends. We are eager to start working with you all on this wonderful project."</em>
+      </p>
+      <div class="photo-grid cols-1">
+        <img src="/images/this-is-us-01-siggiewi-class.png" alt="Siġġiewi Primary School class photo" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="post-section school-hamrun reveal">
+      <span class="school-tag hamrun">
+        <span class="dot"></span>
+        San Ġorġ Preca College Dun Frans Camilleri Hamrun Primary School — K2.1
+      </span>
+      <div class="post-heading">Hello from Ħamrun! 👋</div>
+      <p class="post-text">
+        Hello everyone. This is our class from beautiful Malta. We are 12 children from different countries.
+        We come from Malta, India, Syria, Serbia, Eritrea and Pakistan. 🌍
+      </p>
+      <div class="photo-grid cols-1">
+        <img src="/images/this-is-us-03-hamrun-class.png" alt="Hamrun Primary School class photo" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="post-section school-xghajra reveal">
+      <span class="school-tag xghajra">
+        <span class="dot"></span>
+        Kinder 2.1 Ms Joanne Micallef — Xgħajra Primary School
+      </span>
+      <div class="post-heading">Hello from Xgħajra! 👋</div>
+      <p class="post-text">
+        This is us saying Hello! We are waving our Maltese flag. 🇲🇹
+      </p>
+      <div class="photo-grid cols-1">
+        <img src="/images/this-is-us-04-xghajra-class.png" alt="Xgħajra Primary School class waving Maltese flag" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Greece Schools -->
+    <div style="margin-top:60px;margin-bottom:16px;display:flex;align-items:center;gap:16px">
+      <FlagSticker country="greece" size={64} />
+      <h2 style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--blue)">Schools from Greece</h2>
+    </div>
+
+    <div class="post-section school-ptolemaida reveal">
+      <span class="school-tag ptolemaida">
+        <span class="dot"></span>
+        14th Kindergarten, Ptolemaida — Western Macedonia, Greece
+      </span>
+      <div class="post-heading">Hello from Ptolemaida! 👋</div>
+      <p class="post-text">
+        <em>"Greetings from our classroom! We are ready and very excited to collaborate with you.
+        We can't wait to see what we will discover together. See you soon in our project!"</em>
+      </p>
+      <div class="photo-grid cols-1">
+        <img src="/images/this-is-us-02-ptolemaida-class.png" alt="14th Kindergarten Ptolemaida class photo" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="post-section school-kalamata reveal">
+      <span class="school-tag kalamata">
+        <span class="dot"></span>
+        7th Kindergarten of Kalamata — Peloponnese, Greece (Ms Evagelia Makri)
+      </span>
+      <div class="post-heading">Hello from Kalamata! 👋</div>
+      <p class="post-text">
+        Hello to our friends from Malta and Greece! We will introduce ourselves through our portraits
+        that will talk about the things that we like!
+      </p>
+      <a href="https://youtu.be/UxqflmuSSSE?si=zM6pnyWsZf4RFQ6k" target="_blank" rel="noopener" class="video-link">
+        ▶ Watch our Introduction Video
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Project Logo Section -->
+  <div class="section reveal" style="background:white;border-radius:32px;margin-bottom:40px;box-shadow:var(--card-shadow)">
+    <div class="section-label">Together We Created</div>
+    <h2 class="section-title">Our Project Logo 🎨</h2>
+    <p style="font-size:1rem;color:#666;line-height:1.8;max-width:700px;margin-bottom:32px">
+      Together, all five schools created a beautiful project logo that represents our shared work.
+      The children from Kalamata chose an olive tree as the symbol — since their region produces the
+      world-famous Kalamata olives! The Maltese schools contributed the maltese cross, island maps,
+      and colourful art. The result is a wonderful collage showing our two countries united.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+      <div>
+        <img src="/images/home-01-project-logo.png" alt="Our World of Traditions Project Logo" style="border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,0.12)" />
+        <p class="photo-caption">The complete project logo — a collaboration between all schools</p>
+      </div>
+      <div>
+        <img src="/images/home-02-maltese-cross-hamrun.png" alt="Maltese Cross by Hamrun" style="border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,0.12)" />
+        <p class="photo-caption">The Maltese Cross — made by Hamrun Primary School</p>
+      </div>
+      <div>
+        <img src="/images/home-06-olive-tree-kalamata.png" alt="Olive Tree by Kalamata" style="border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,0.12)" />
+        <p class="photo-caption">The Olive Tree — made by 7th Kindergarten of Kalamata</p>
+      </div>
+      <div>
+        <img src="/images/home-04-map-maltese-islands.png" alt="Map of Maltese Islands" style="border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,0.12)" />
+        <p class="photo-caption">Map of the Maltese Islands — by Siġġiewi Primary School</p>
+      </div>
+    </div>
+  </div>
+
+</Base>

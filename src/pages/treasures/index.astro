@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const treasures = [
+  { href: '/treasures/playtime', icon: '🎮', title: 'Playtime Treasures', color: 'var(--pink)', desc: 'Traditional games — circle dances, marbles, seesaws, rattles and more!', count: '31 photos' },
+  { href: '/treasures/festival', icon: '🎉', title: 'Festival Treasures', color: '#B8860B', borderColor: 'var(--yellow)', desc: 'Carnival, Easter, St Martin, Martakis bracelets, and festive traditions!', count: '53 photos' },
+  { href: '/treasures/travel', icon: '🚌', title: 'Travel Treasures', color: 'var(--blue)', desc: 'Buses, boats, horse carriages, tuk-tuks, and traditional transport!', count: '18 photos' },
+  { href: '/treasures/tasty', icon: '🍽️', title: 'Tasty Treasures', color: '#2E7D32', borderColor: 'var(--mint)', desc: 'Pastizzi, ħobż biż-żejt, baklava, olive oil and delicious recipes!', count: '30 photos' },
+  { href: '/treasures/rhythm', icon: '🎵', title: 'Rhythm Treasures', color: 'var(--purple)', desc: 'Folk dances, traditional instruments, and the kalamatianos!', count: '18 photos' },
+  { href: '/treasures/style', icon: '👗', title: 'Style Treasures', color: 'var(--orange)', desc: 'Beautiful traditional costumes and clothing from Malta and Greece!', count: '14 photos' },
+  { href: '/treasures/heritage', icon: '🏛️', title: 'Heritage Treasures', color: 'var(--red)', desc: 'Ancient temples, castles, fortifications and historic places!', count: '9 photos' },
+];
+---
+<Base title="Treasures" description="Explore all our cultural treasures — games, festivals, food, music, style, and heritage from Malta and Greece.">
+
+  <div class="page-hero" style="background:linear-gradient(160deg,#FFF8E6 0%,#FFE8EE 40%,#EFF6FF 80%,#FFFDF8 100%)">
+    <div class="breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span>Treasures</span>
+    </div>
+    <span class="page-hero-icon">🎁</span>
+    <h1>Our <span style="color:var(--orange)">Treasures</span></h1>
+    <p>Seven categories of cultural treasures shared between Malta and Greece</p>
+  </div>
+
+  <div class="section">
+    <p style="font-size:1.05rem;color:#666;text-align:center;max-width:640px;margin:0 auto 56px;font-weight:600">
+      From traditional games to festival celebrations, from tasty recipes to ancient temples —
+      explore everything our schools shared in this E-Twinning project! 🌍
+    </p>
+
+    <div class="cards-grid">
+      {treasures.map((t, i) => (
+        <a href={t.href} class="card reveal" style={`border-color:${t.borderColor || t.color};animation-delay:${0.1 + i * 0.07}s`}>
+          <span class="card-icon">{t.icon}</span>
+          <div class="card-title" style={`color:${t.color}`}>{t.title}</div>
+          <p class="card-desc">{t.desc}</p>
+          <p style="font-size:0.8rem;color:#BBB;margin-top:12px;font-weight:700">{t.count}</p>
+          <div class="card-corner" style={`background:${t.color}`}></div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+</Base>

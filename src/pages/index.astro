@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import FlagSticker from '../components/FlagSticker.astro';
+
+const stripImages = [
+  'home-01-project-logo.png',
+  'home-02-maltese-cross-hamrun.png',
+  'home-03-k21-working-logo.png',
+  'home-04-map-maltese-islands.png',
+  'home-05-greek-background-map.png',
+  'home-06-olive-tree-kalamata.png',
+  'home-07-scarf-kalamata.png',
+  'play-01-dawra-durella-siggiewi.png',
+  'play-03-traditional-games-siggiewi.png',
+  'play-07-where-is-ring-greece.png',
+  'play-09-marbles-kalamata.png',
+  'fest-01-st-martin-xghajra.png',
+  'fest-06-carnival-xghajra-1.png',
+  'fest-09-carnival-costumes-hamrun-1.png',
+  'fest-23-martakis-greece.png',
+  'fest-25-red-easter-eggs-greece.png',
+  'travel-01-bus-malta.png',
+  'tasty-01-pastizzi-siggiewi.png',
+  'rhythm-01-drums-siggiewi.png',
+  'style-01-costume-siggiewi.png',
+  'heritage-01-siggiewi-church.png',
+  'this-is-us-01-siggiewi-class.png',
+  'this-is-us-02-ptolemaida-class.png',
+  'this-is-us-03-hamrun-class.png',
+];
+---
+<Base title="Our World of Traditions" confetti={true}>
+
+  <section class="hero">
+    <!-- floating shapes -->
+    <div class="shape" style="width:260px;height:260px;background:var(--pink);top:-60px;left:-80px;animation-duration:18s"></div>
+    <div class="shape" style="width:180px;height:180px;background:var(--mint);bottom:10%;left:40%;animation-duration:20s;animation-delay:-8s"></div>
+    <div class="shape" style="width:180px;height:180px;background:var(--yellow);bottom:-40px;right:20%;animation-duration:16s;animation-delay:-6s"></div>
+
+    <div class="hero-text">
+      <span class="hero-badge">🏫 An E-Twinning Project · Malta × Greece</span>
+      <h1>
+        <span class="w1">Our</span> <span class="w2">World</span><br>
+        <span class="w3">of</span> <span class="w4">Traditions</span>
+      </h1>
+      <p class="hero-sub">Kindergarten friends from Malta and Greece sharing their most precious cultural treasures</p>
+
+      <div class="hero-flags">
+        <FlagSticker country="malta" size={88} />
+        <span style="font-family:'Fredoka One',cursive;font-size:2rem;color:#CCC">×</span>
+        <FlagSticker country="greece" size={88} />
+      </div>
+
+      <div class="hero-cta">
+        <a href="/treasures" class="btn btn-primary">Explore Treasures 🎁</a>
+        <a href="/this-is-us" class="btn btn-secondary">Meet the Schools 🏫</a>
+      </div>
+    </div>
+
+    <div class="hero-collage">
+      <div class="collage-grid">
+        <div class="cg-item">
+          <img src="/images/home-01-project-logo.png" alt="Project Logo — Our World of Traditions" loading="eager" />
+          <div class="cg-label">🎨 Project Logo</div>
+        </div>
+        <div class="cg-item">
+          <img src="/images/this-is-us-01-siggiewi-class.png" alt="Siġġiewi Primary School class" loading="eager" />
+          <div class="cg-label">🇲🇹 Malta</div>
+        </div>
+        <div class="cg-item">
+          <img src="/images/this-is-us-02-ptolemaida-class.png" alt="14th Kindergarten Ptolemaida" loading="eager" />
+          <div class="cg-label">🇬🇷 Greece</div>
+        </div>
+      </div>
+      <div class="cg-float" style="top:-12px;right:20px;color:var(--pink)">✨ 5 Schools</div>
+      <div class="cg-float" style="bottom:-12px;left:10px;color:var(--blue)">🤝 Malta × Greece</div>
+    </div>
+  </section>
+
+  <!-- Photo Strip -->
+  <div class="photo-strip">
+    <div class="photo-strip-inner">
+      <div class="strip-track">
+        {stripImages.map(img => (
+          <div class="strip-item">
+            <img src={`/images/${img}`} alt="" loading="lazy" />
+          </div>
+        ))}
+      </div>
+      <div class="strip-track strip-track-dupe" aria-hidden="true">
+        {stripImages.map(img => (
+          <div class="strip-item">
+            <img src={`/images/${img}`} alt="" loading="lazy" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Schools Strip -->
+  <div class="schools-strip">
+    <div class="school-pill">
+      <span class="dot" style="background:var(--pink)"></span>
+      Siġġiewi Primary — Malta
+    </div>
+    <div class="school-pill">
+      <span class="dot" style="background:var(--orange)"></span>
+      Hamrun Primary — Malta
+    </div>
+    <div class="school-pill">
+      <span class="dot" style="background:var(--yellow)"></span>
+      Xgħajra Primary — Malta
+    </div>
+    <div class="school-pill">
+      <span class="dot" style="background:var(--blue)"></span>
+      14th Kindergarten, Ptolemaida — Greece
+    </div>
+    <div class="school-pill">
+      <span class="dot" style="background:var(--mint)"></span>
+      7th Kindergarten, Kalamata — Greece
+    </div>
+  </div>
+
+  <!-- Two Countries, One Heart -->
+  <div class="section reveal">
+    <div class="section-label">Our Partners</div>
+    <h2 class="section-title">Two Countries, <span style="color:var(--pink)">One Heart</span> 🤝</h2>
+    <div class="countries">
+      <div class="country-card malta">
+        <div style="display:flex;justify-content:center;margin-bottom:20px">
+          <FlagSticker country="malta" size={100} />
+        </div>
+        <div class="country-name">Malta</div>
+        <ul class="country-schools">
+          <li>🏫 Patri Ġuże' Delia — Siġġiewi Primary — K2.6</li>
+          <li>🏫 San Ġorġ Preca College — Hamrun Primary — K2.1</li>
+          <li>🏫 Kinder 2.1 Ms Joanne — Xgħajra Primary</li>
+        </ul>
+      </div>
+      <div class="country-card greece">
+        <div style="display:flex;justify-content:center;margin-bottom:20px">
+          <FlagSticker country="greece" size={100} />
+        </div>
+        <div class="country-name">Greece</div>
+        <ul class="country-schools">
+          <li>🏫 14th Kindergarten, Ptolemaida (Western Macedonia)</li>
+          <li>🏫 7th Kindergarten of Kalamata (Peloponnese)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Treasure Cards -->
+  <div class="section reveal">
+    <div class="section-label">Explore</div>
+    <h2 class="section-title">Our <span style="color:var(--orange)">Treasures</span> 🎁</h2>
+    <div class="cards-grid">
+      <a href="/treasures/playtime" class="card" style="border-color:var(--pink);--card-color:var(--pink);animation-delay:0.1s">
+        <span class="card-icon">🎮</span>
+        <div class="card-title" style="color:var(--pink)">Playtime Treasures</div>
+        <p class="card-desc">Traditional games from Malta and Greece — circle dances, marbles, seesaws, and more!</p>
+        <div class="card-corner" style="background:var(--pink)"></div>
+      </a>
+      <a href="/treasures/festival" class="card" style="border-color:var(--yellow);--card-color:var(--yellow);animation-delay:0.15s">
+        <span class="card-icon">🎉</span>
+        <div class="card-title" style="color:#B8860B">Festival Treasures</div>
+        <p class="card-desc">Carnival costumes, Easter traditions, saints' feasts, and the Greek Martakis bracelet!</p>
+        <div class="card-corner" style="background:var(--yellow)"></div>
+      </a>
+      <a href="/treasures/travel" class="card" style="border-color:var(--blue);--card-color:var(--blue);animation-delay:0.2s">
+        <span class="card-icon">🚌</span>
+        <div class="card-title" style="color:var(--blue)">Travel Treasures</div>
+        <p class="card-desc">How we get around! Buses, boats, tuk-tuks, donkeys, and horse carriages!</p>
+        <div class="card-corner" style="background:var(--blue)"></div>
+      </a>
+      <a href="/treasures/tasty" class="card" style="border-color:var(--mint);--card-color:var(--mint);animation-delay:0.25s">
+        <span class="card-icon">🍽️</span>
+        <div class="card-title" style="color:#2E7D32">Tasty Treasures</div>
+        <p class="card-desc">Pastizzi, ħobż biż-żejt, spanakopita, baklava — our delicious traditional foods!</p>
+        <div class="card-corner" style="background:var(--mint)"></div>
+      </a>
+      <a href="/treasures/rhythm" class="card" style="border-color:var(--purple);--card-color:var(--purple);animation-delay:0.3s">
+        <span class="card-icon">🎵</span>
+        <div class="card-title" style="color:var(--purple)">Rhythm Treasures</div>
+        <p class="card-desc">Traditional music, folk dances, drums, lyres, and the kalamatianos dance!</p>
+        <div class="card-corner" style="background:var(--purple)"></div>
+      </a>
+      <a href="/treasures/style" class="card" style="border-color:var(--orange);--card-color:var(--orange);animation-delay:0.35s">
+        <span class="card-icon">👗</span>
+        <div class="card-title" style="color:var(--orange)">Style Treasures</div>
+        <p class="card-desc">Beautiful traditional costumes from both countries — colourful, embroidered, and proud!</p>
+        <div class="card-corner" style="background:var(--orange)"></div>
+      </a>
+      <a href="/treasures/heritage" class="card" style="border-color:var(--red);--card-color:var(--red);animation-delay:0.4s">
+        <span class="card-icon">🏛️</span>
+        <div class="card-title" style="color:var(--red)">Heritage Treasures</div>
+        <p class="card-desc">Ancient temples, castles, churches, and the historic places that make us who we are!</p>
+        <div class="card-corner" style="background:var(--red)"></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <div class="section reveal" style="background:white;border-radius:32px;margin-bottom:40px;box-shadow:var(--card-shadow)">
+    <div class="section-label">About the Project</div>
+    <h2 class="section-title">What is <span style="color:var(--blue)">E-Twinning</span>? 🌐</h2>
+    <p style="font-size:1.05rem;line-height:1.85;color:#4A4640;max-width:760px">
+      eTwinning is a European platform that connects schools across Europe to collaborate on exciting projects.
+      <strong>Our World of Traditions</strong> brought together 5 kindergarten and primary school classes from
+      <strong>3 schools in Malta</strong> and <strong>2 schools in Greece</strong> to explore and share their
+      traditional games, food, festivals, music, clothing, transport, and heritage sites.
+    </p>
+    <p style="font-size:1.05rem;line-height:1.85;color:#4A4640;max-width:760px;margin-top:16px">
+      The children created artwork, made videos, played games together online, and replied to each other's posts —
+      building friendships across the Mediterranean Sea! 🌊
+    </p>
+    <div style="margin-top:32px;display:flex;gap:16px;flex-wrap:wrap">
+      <a href="/malta-and-greece" class="btn btn-blue">Learn About Our Countries 🗺️</a>
+      <a href="/this-is-us" class="btn btn-secondary">Meet the Schools 🏫</a>
+    </div>
+  </div>
+
+</Base>
+
+<style>
+  .strip-track, .strip-track-dupe {
+    padding-right: 16px;
+  }
+</style>

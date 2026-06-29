@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  confetti?: boolean;
+}
+const {
+  title = 'Our World of Traditions',
+  description = 'An E-Twinning project — kindergarten friends from Malta and Greece sharing their most precious cultural treasures.',
+  confetti = false,
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title === 'Our World of Traditions' ? title : `${title} — Our World of Traditions`}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+</head>
+<body>
+
+{confetti && <canvas id="confetti-canvas"></canvas>}
+
+<nav>
+  <a class="nav-logo" href="/">🌍 Our World of Traditions</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/malta-and-greece">Malta & Greece</a></li>
+    <li><a href="/this-is-us">This is Us!</a></li>
+    <li><a href="/treasures">Treasures</a></li>
+    <li><a href="/collaborative">Collaborative</a></li>
+  </ul>
+</nav>
+
+<main>
+  <slot />
+</main>
+
+<footer>
+  <a href="/" class="footer-title">🌍 Our World of Traditions</a>
+  <p class="footer-sub">An E-Twinning Project · Malta × Greece · 2024–2025</p>
+  <nav class="footer-links">
+    <a href="/">Home</a>
+    <a href="/malta-and-greece">Malta & Greece</a>
+    <a href="/this-is-us">This is Us!</a>
+    <a href="/treasures">Treasures</a>
+    <a href="/treasures/playtime">Playtime</a>
+    <a href="/treasures/festival">Festivals</a>
+    <a href="/treasures/travel">Travel</a>
+    <a href="/treasures/tasty">Tasty</a>
+    <a href="/treasures/rhythm">Rhythm</a>
+    <a href="/treasures/style">Style</a>
+    <a href="/treasures/heritage">Heritage</a>
+    <a href="/collaborative">Collaborative</a>
+  </nav>
+  <p class="footer-copy">Made with ❤️ by kindergarten friends from Malta 🇲🇹 and Greece 🇬🇷</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  document.querySelectorAll('.photo-grid img').forEach(img => {
+    img.addEventListener('click', () => {
+      if (lightboxImg && lightbox) {
+        lightboxImg.src = (img as HTMLImageElement).src;
+        lightboxImg.alt = (img as HTMLImageElement).alt;
+        lightbox.classList.add('open');
+      }
+    });
+  });
+
+  lightboxClose?.addEventListener('click', () => lightbox?.classList.remove('open'));
+  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox?.classList.remove('open'); });
+</script>
+
+{confetti && (
+<script>
+  // Confetti animation
+  const canvas = document.getElementById('confetti-canvas') as HTMLCanvasElement;
+  if (canvas) {
+    const ctx = canvas.getContext('2d')!;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+    const colors = ['#FF6B9D','#FFD93D','#6BCB77','#4D96FF','#FF922B','#C77DFF','#FF4D6D'];
+    const particles: {x:number;y:number;vx:number;vy:number;r:number;c:string;rot:number;vrot:number;shape:string}[] = [];
+
+    for (let i = 0; i < 60; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: (Math.random() - 0.5) * 0.8,
+        r: 4 + Math.random() * 8,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.04,
+        shape: Math.random() > 0.5 ? 'circle' : 'rect',
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        ctx.globalAlpha = 0.35;
+        if (p.shape === 'circle') {
+          ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+        if (p.x < -20) p.x = canvas.width + 20;
+        if (p.x > canvas.width + 20) p.x = -20;
+        if (p.y < -20) p.y = canvas.height + 20;
+        if (p.y > canvas.height + 20) p.y = -20;
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+</script>
+)}
+
+</body>
+</html>

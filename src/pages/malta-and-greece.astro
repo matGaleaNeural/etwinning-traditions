@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import FlagSticker from '../components/FlagSticker.astro';
+---
+<Base title="Malta and Greece" description="Learn about Malta and Greece — the two countries in our E-Twinning project.">
+
+  <div class="page-hero" style="background:linear-gradient(160deg,#FFF0F6 0%,#EFF6FF 60%,#FFFDF8 100%)">
+    <div class="breadcrumb">
+      <a href="/">Home</a><span class="sep">›</span><span>Malta and Greece</span>
+    </div>
+    <span class="page-hero-icon">🗺️</span>
+    <h1>Malta <span style="color:var(--pink)">and</span> Greece</h1>
+    <p>Discover the two beautiful countries that came together for this E-Twinning project</p>
+  </div>
+
+  <div class="section reveal">
+    <div class="countries">
+      <div class="country-card malta">
+        <div style="display:flex;justify-content:center;margin-bottom:20px">
+          <FlagSticker country="malta" size={110} />
+        </div>
+        <div class="country-name">Malta 🇲🇹</div>
+        <p style="font-size:0.95rem;color:#666;line-height:1.8;margin-bottom:16px">
+          Malta is a small archipelago in the central Mediterranean between Sicily and North Africa.
+          It has a rich history spanning thousands of years, including prehistoric temples,
+          Arab, Norman, and British influences. Malta joined the European Union in 2004.
+        </p>
+        <ul class="country-schools" style="text-align:left;margin:0 auto;display:inline-block">
+          <li>🏫 Patri Ġuże' Delia — Siġġiewi Primary School (K2.6)</li>
+          <li>🏫 San Ġorġ Preca College — Hamrun Primary School (K2.1)</li>
+          <li>🏫 Kinder 2.1 Ms Joanne — Xgħajra Primary School</li>
+        </ul>
+      </div>
+      <div class="country-card greece">
+        <div style="display:flex;justify-content:center;margin-bottom:20px">
+          <FlagSticker country="greece" size={110} />
+        </div>
+        <div class="country-name">Greece 🇬🇷</div>
+        <p style="font-size:0.95rem;color:#666;line-height:1.8;margin-bottom:16px">
+          Greece is a country in southeastern Europe with a legendary history, ancient civilisation,
+          beautiful islands, and a rich cultural heritage including philosophy, democracy, and the
+          Olympic games. Greece joined the European Union in 1981.
+        </p>
+        <ul class="country-schools" style="text-align:left;margin:0 auto;display:inline-block">
+          <li>🏫 14th Kindergarten, Ptolemaida (Western Macedonia)</li>
+          <li>🏫 7th Kindergarten of Kalamata (Peloponnese)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maps Section -->
+  <div class="section reveal">
+    <div class="section-label">Geography</div>
+    <h2 class="section-title">Where are we? 📍</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+      <div>
+        <h3 style="font-family:'Fredoka One',cursive;color:var(--pink);margin-bottom:16px;font-size:1.4rem">Malta</h3>
+        <div style="border-radius:20px;overflow:hidden;border:4px solid var(--pink);box-shadow:0 8px 24px rgba(255,107,157,0.2)">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d93547.30956946174!2d14.3754!3d35.9375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x130e45281d8647c5%3A0xf582d86136b44f0a!2sMalta!5e0!3m2!1sen!2smt!4v1640000000000!5m2!1sen!2smt"
+            width="100%" height="320" style="border:0;display:block" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Map of Malta">
+          </iframe>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Fredoka One',cursive;color:var(--blue);margin-bottom:16px;font-size:1.4rem">Greece</h3>
+        <div style="border-radius:20px;overflow:hidden;border:4px solid var(--blue);box-shadow:0 8px 24px rgba(77,150,255,0.2)">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6286139.3!2d21.824!3d39.074!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135b54defa7b5e2f%3A0x4a47bde9be7b5eb5!2sGreece!5e0!3m2!1sen!2sgr!4v1640000000000!5m2!1sen!2sgr"
+            width="100%" height="320" style="border:0;display:block" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Map of Greece">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flag Jigsaws -->
+  <div class="section reveal">
+    <div class="section-label">Fun Activity</div>
+    <h2 class="section-title">Flag Jigsaw Challenge 🧩</h2>
+    <p style="font-size:1.05rem;color:#666;margin-bottom:40px;max-width:600px">
+      Can you put the flags back together? Try these online jigsaws and learn the flags of Malta and Greece!
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+      <div style="background:white;border-radius:24px;padding:32px;box-shadow:var(--card-shadow);border:3px solid var(--pink);text-align:center">
+        <div class="photo-grid cols-1" style="max-width:100%;margin:0 0 20px">
+          <img src="/images/malta-greece-01-maltese-flag.png" alt="Maltese Flag Jigsaw preview" />
+        </div>
+        <h3 style="font-family:'Fredoka One',cursive;color:var(--pink);font-size:1.3rem;margin-bottom:12px">🇲🇹 Maltese Flag Jigsaw</h3>
+        <a href="https://www.jigsawplanet.com/?rc=play&pid=0e85ced53428" target="_blank" rel="noopener" class="btn btn-primary">
+          Play the Jigsaw! 🧩
+        </a>
+      </div>
+      <div style="background:white;border-radius:24px;padding:32px;box-shadow:var(--card-shadow);border:3px solid var(--blue);text-align:center">
+        <div class="photo-grid cols-1" style="max-width:100%;margin:0 0 20px">
+          <img src="/images/malta-greece-02-greek-flag.png" alt="Greek Flag Jigsaw preview" />
+        </div>
+        <h3 style="font-family:'Fredoka One',cursive;color:var(--blue);font-size:1.3rem;margin-bottom:12px">🇬🇷 Greek Flag Jigsaw</h3>
+        <a href="https://www.jigsawplanet.com/?rc=play&pid=3dfc97c8aa1b" target="_blank" rel="noopener" class="btn btn-blue">
+          Play the Jigsaw! 🧩
+        </a>
+      </div>
+    </div>
+  </div>
+
+</Base>
+
+<style>
+  @media (max-width: 700px) {
+    .countries, div[style*="grid-template-columns:1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>

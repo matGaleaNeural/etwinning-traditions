@@ -1,0 +1,22 @@
+---
+type SchoolKey = 'siggiewi' | 'hamrun' | 'xghajra' | 'ptolemaida' | 'kalamata';
+
+interface Props {
+  school: SchoolKey;
+  isReply?: boolean;
+}
+
+const schoolNames: Record<SchoolKey, string> = {
+  siggiewi: "Patri Ġuże' Delia — Siġġiewi Primary — K2.6",
+  hamrun: "San Ġorġ Preca College — Hamrun Primary — K2.1",
+  xghajra: "Kinder 2.1 Ms Joanne — Xgħajra Primary",
+  ptolemaida: "14th Kindergarten, Ptolemaida — Greece",
+  kalamata: "7th Kindergarten of Kalamata — Greece",
+};
+
+const { school, isReply = false } = Astro.props;
+---
+<span class:list={['school-tag', school]}>
+  <span class="dot"></span>
+  {isReply ? `Reply from: ${schoolNames[school]}` : schoolNames[school]}
+</span>
