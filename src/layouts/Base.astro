@@ -79,38 +79,38 @@ const {
 
   // Lightbox
   const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lightboxImg = document.getElementById('lightbox-img');
   const lightboxClose = document.getElementById('lightbox-close');
 
-  document.querySelectorAll('.photo-grid img').forEach(img => {
-    img.addEventListener('click', () => {
+  document.querySelectorAll('.photo-grid img').forEach(function(img) {
+    img.addEventListener('click', function() {
       if (lightboxImg && lightbox) {
-        lightboxImg.src = (img as HTMLImageElement).src;
-        lightboxImg.alt = (img as HTMLImageElement).alt;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
         lightbox.classList.add('open');
       }
     });
   });
 
-  lightboxClose?.addEventListener('click', () => lightbox?.classList.remove('open'));
-  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox?.classList.remove('open'); });
+  if (lightboxClose) lightboxClose.addEventListener('click', function() { if (lightbox) lightbox.classList.remove('open'); });
+  if (lightbox) lightbox.addEventListener('click', function(e) { if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lightbox) lightbox.classList.remove('open'); });
 </script>
 
 {confetti && (
 <script>
   // Confetti animation
-  const canvas = document.getElementById('confetti-canvas') as HTMLCanvasElement;
+  var canvas = document.getElementById('confetti-canvas');
   if (canvas) {
-    const ctx = canvas.getContext('2d')!;
+    var ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
 
-    const colors = ['#FF6B9D','#FFD93D','#6BCB77','#4D96FF','#FF922B','#C77DFF','#FF4D6D'];
-    const particles: {x:number;y:number;vx:number;vy:number;r:number;c:string;rot:number;vrot:number;shape:string}[] = [];
+    var colors = ['#FF6B9D','#FFD93D','#6BCB77','#4D96FF','#FF922B','#C77DFF','#FF4D6D'];
+    var particles = [];
 
-    for (let i = 0; i < 60; i++) {
+    for (var i = 0; i < 60; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -126,12 +126,13 @@ const {
 
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
+      for (var j = 0; j < particles.length; j++) {
+        var p = particles[j];
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
         ctx.fillStyle = p.c;
-        ctx.globalAlpha = 0.35;
+        ctx.globalAlpha = 0.55;
         if (p.shape === 'circle') {
           ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill();
         } else {
@@ -143,7 +144,7 @@ const {
         if (p.x > canvas.width + 20) p.x = -20;
         if (p.y < -20) p.y = canvas.height + 20;
         if (p.y > canvas.height + 20) p.y = -20;
-      });
+      }
       requestAnimationFrame(draw);
     }
     draw();
